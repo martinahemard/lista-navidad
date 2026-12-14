@@ -145,7 +145,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const own=/editar/.test(location.hash+location.search);
 if(own)document.body.classList.add('own');
-let state={items:[]},filter='all',editing=null,newImg=null,dirty=false;
+let baseH='';const hsh=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return String(h)};let state={items:[]},filter='all',editing=null,newImg=null,dirty=false;
 const PRIO={3:'Lo quiero muchísimo',2:'Me encantaría',1:'Si se puede'};
 const clp=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n||0);
 const gift='<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="40" width="76" height="52" rx="4" fill="#e8b547"/><rect x="6" y="28" width="88" height="16" rx="3" fill="#f3cd72"/><rect x="44" y="28" width="12" height="64" fill="#14532d"/><path d="M50 28C38 8 18 14 30 26 36 31 50 28 50 28ZM50 28C62 8 82 14 70 26 64 31 50 28 50 28Z" fill="#14532d"/></svg>';
@@ -172,7 +172,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setT
 
 function save(){
   dirty=true;
-  try{localStorage.setItem('xmas-wish-draft',JSON.stringify(state))}catch(e){}
+  try{localStorage.setItem('xmas-wish-draft',JSON.stringify(state));localStorage.setItem('xmas-wish-base',baseH)}catch(e){}
   render();
 }
 
@@ -232,7 +232,8 @@ $('#copyBtn').addEventListener('click',async()=>{
 
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   state=d;if(!Array.isArray(state.items))state.items=[];
-  if(own){try{const l=JSON.parse(localStorage.getItem('xmas-wish-draft')||'null');if(l&&JSON.stringify(l.items)!==JSON.stringify(d.items)){state=l;dirty=true}}catch(e){}}
+  baseH=hsh(JSON.stringify(d.items));
+  if(own){try{const l=JSON.parse(localStorage.getItem('xmas-wish-draft')||'null');if(l&&JSON.stringify(l.items)!==JSON.stringify(d.items)){if(localStorage.getItem('xmas-wish-base')===baseH){state=l;dirty=true}else{localStorage.removeItem('xmas-wish-draft')}}}catch(e){}}
   render();
 }).catch(()=>{render();toast('No pude cargar data.json')});
 }
