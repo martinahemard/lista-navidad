@@ -164,7 +164,7 @@ function render(){
   $('#empty').hidden=v.length>0;
   $('#list').innerHTML=v.map(x=>{const img=safeUrl(x.img||''),lk=/^https:\/\//.test(x.link)?x.link:'';return `<article class="card${x.got?' got':''}">
     <div class="ph">${img?`<img src="${esc(img)}" alt="${esc(x.name)}" loading="lazy">`:gift}<span class="pr">${esc(PRIO[x.prio]||'')}</span></div>
-    <div class="bd"><h3>${esc(x.name)}</h3>${x.price?`<span class="price">${clp(x.price)}</span>`:''}${x.note?`<p class="note">${esc(x.note)}</p>`:''}
+    <div class="bd"><h3>${esc(x.name)}</h3><span class="price">${x.price?clp(x.price):'A tu voluntad'}</span>${x.note?`<p class="note">${esc(x.note)}</p>`:''}
     <div class="acts"><button class="tick owner" data-tick="${esc(x.id)}">${x.got?'Desmarcar':'¡Me llegó!'}</button>${lk?`<a class="lnk" href="${esc(lk)}" target="_blank" rel="noopener">Ver en tienda</a>`:''}<button class="ed owner" data-ed="${esc(x.id)}">Editar</button></div></div></article>`}).join('');
 }
 
@@ -226,7 +226,7 @@ $('#list').addEventListener('click',e=>{
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',o===b));render()}));
 $('#sort').addEventListener('change',render);
 $('#copyBtn').addEventListener('click',async()=>{
-  const txt='🎄 Mi lista de Navidad 🎄\n\n'+state.items.filter(x=>!x.got).sort((a,b)=>b.prio-a.prio).map(x=>`• ${x.name}${x.price?' — '+clp(x.price):''}${x.note?' ('+x.note+')':''}${x.link?'\n  '+x.link:''}`).join('\n')+'\n\n'+location.origin;
+  const txt='🎄 Mi lista de Navidad 🎄\n\n'+state.items.filter(x=>!x.got).sort((a,b)=>b.prio-a.prio).map(x=>`• ${x.name}${' — '+(x.price?clp(x.price):'a tu voluntad')}${x.note?' ('+x.note+')':''}${x.link?'\n  '+x.link:''}`).join('\n')+'\n\n'+location.origin;
   try{await navigator.clipboard.writeText(txt);toast('Lista copiada, ¡pégala donde quieras!')}catch(e){toast('No se pudo copiar')}
 });
 
