@@ -78,7 +78,7 @@ main{max-width:1100px;margin:24px auto 60px;padding:0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
 .card:hover{transform:translateY(-3px)}
-.ph{aspect-ratio:4/3;background:var(--red2);position:relative;display:grid;place-items:center}
+.ph{aspect-ratio:1/1;background:var(--red2);position:relative;display:grid;place-items:center}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph svg{width:46%;height:auto}
 .got .ph::after{content:"¡Llegó!";position:absolute;inset:0;display:grid;place-items:center;background:#14532dcc;color:#fff;font:800 30px Fraunces,serif;transform:rotate(-6deg)}
@@ -194,11 +194,11 @@ function openDlg(id){
   $('#dlg').showModal();
 }
 
-function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};i.onerror=rej;i.src=u})}
+function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.9))};i.onerror=rej;i.src=u})}
 
 $('#fImg').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{newImg=await shrink(f,520);$('#fPrev').style.backgroundImage=`url("${newImg}")`;$('#fImgUrl').value=''}catch(err){toast('No pude leer esa imagen')}
+  try{newImg=await shrink(f,1200);$('#fPrev').style.backgroundImage=`url("${newImg}")`;$('#fImgUrl').value=''}catch(err){toast('No pude leer esa imagen')}
 });
 $('#fImgUrl').addEventListener('input',e=>{const u=e.target.value.trim();if(/^https:\/\//.test(u)){newImg=u;$('#fPrev').style.backgroundImage=`url("${u}")`}});
 
