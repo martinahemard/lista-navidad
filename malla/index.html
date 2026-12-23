@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<script>if(location.pathname=='/malla')location.replace('/malla/')</script><title>Mi Malla</title><meta name="robots" content="noindex"><link rel="manifest" href="/malla/manifest.json"><link rel="apple-touch-icon" href="/malla/icono.png"><link rel="icon" href="/malla/icono.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Malla"><meta name="theme-color" content="#00007a">
+<script>if(location.pathname=='/malla')location.replace('/malla/')</script><title>Mi Malla</title><meta name="robots" content="noindex"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Malla"><meta name="theme-color" content="#00007a">
 <style>
 :root{color-scheme:light;--azul:#00007a;--pre:#e25b00;--abre:#00875a;--oro:#f2a900;--gris:#5a5a72}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -3775,5 +3775,5 @@ window.addEventListener('resize',function(){medir();if(V.clientWidth!=aw){if(SEL
 pintar();inicio();
 if(!E.v2){E.v2=1;guardar();setTimeout(function(){aviso('Toca un ramo para ver su camino. Mantenlo apretado para marcarlo.','Ok')},700)}
 setInterval(function(){if(!document.hidden)$('pulso').style.opacity=(.6-.4*Math.cos(Date.now()/2000*2*Math.PI)).toFixed(3)},50);
-if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('/malla/sw.js').catch(function(){});
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
 </script></body></html>

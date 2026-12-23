@@ -1,1 +1,1 @@
-{"name":"Mi Malla","short_name":"Mi Malla","start_url":"/malla/","scope":"/malla/","display":"standalone","background_color":"#ffffff","theme_color":"#00007a","icons":[{"src":"/malla/icono.png","sizes":"400x400","type":"image/png"}]}
+{"name":"Mi Malla","short_name":"Mi Malla","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#00007a","icons":[{"src":"icono.png","sizes":"400x400","type":"image/png"}]}
