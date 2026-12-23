@@ -80,7 +80,8 @@ header .ic{width:48px;height:48px;color:#fff;display:grid;place-items:center;pos
 @media (max-height:480px){header{padding:2px 8px 2px 16px;display:flex;align-items:center;gap:12px}.f1{flex:none;order:0}#sems{flex:1;margin:0}#sub{display:none}
 #pie{padding:4px 10px}#pie .z,#puedo{height:40px}
 #ficha{left:auto;top:0;bottom:0;width:330px;max-height:none;border-radius:20px 0 0 20px;transform:translateX(110%)}}
-@media (min-width:700px) and (min-height:481px){#ficha{left:auto;top:var(--ht);bottom:var(--pb);width:360px;max-height:none;border-radius:0;box-shadow:-4px 0 18px rgba(0,0,50,.14);transform:translateX(110%)}#fondo{align-items:center}#panel{border-radius:20px}#puedo{flex:none;padding:0 28px;margin-right:auto}}
+@media (min-width:700px) and (min-height:481px){header{display:flex;align-items:center;padding:2px 6px 2px 14px}.f1{display:contents}#info{order:1;flex:none}#num{font-size:17px}#sub{margin:0}#sems{order:2;flex:1;margin:0 6px 0 18px}#logB,#menuB{order:3;height:46px}#pie{padding:3px 10px}#puedo,#pie .z{height:44px}#fondo{align-items:center}#panel{border-radius:20px}#puedo{flex:none;padding:0 28px;margin-right:auto}}
+@media (min-width:700px) and (min-height:481px) and (orientation:landscape){#ficha{left:auto;top:var(--ht);bottom:var(--pb);width:360px;max-height:none;border-radius:0;box-shadow:-4px 0 18px rgba(0,0,50,.14);transform:translateX(110%)}}
 @media (prefers-reduced-motion:reduce){#pulso,.rd,.onda,.raya.nueva{animation:none}#pulso{opacity:.9}.onda{opacity:0}}
 </style></head><body>
 <header><div class="f1"><div id="info"><div id="num"></div><div id="sub"></div></div>
@@ -3628,7 +3629,7 @@ cq7CrpsQYHc/X1H+FaVFFdVDqdmHSV7H/9k="/>
 </g>
 </svg>
 <svg id="pulso" viewBox="28 30 738 552"></svg><svg id="capa" viewBox="28 30 738 552"><g id="marcas"></g><g id="veloG"></g><g id="rutas"></g><g id="luces"></g><g id="toques"></g></svg></div><div id="esp"></div></div>
-<div id="pie"><button id="puedo"></button><button class="z" id="menos" aria-label="Alejar">−</button><button class="z" id="mas" aria-label="Acercar">+</button><button class="z" id="todo" aria-label="Ver malla completa"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div>
+<div id="pie"><button id="puedo"></button><button class="z" id="menos" aria-label="Alejar">−</button><button class="z" id="mas" aria-label="Acercar">+</button><button class="z" id="todo" aria-label="Ver malla completa o llenar la pantalla"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div>
 <div id="ficha" role="dialog" aria-label="Ficha del ramo"></div>
 <div id="fondo"><div id="panel" role="dialog"></div></div>
 <div id="av" role="status"><span></span><button></button></div><canvas id="conf"></canvas>
@@ -3746,8 +3747,9 @@ $('menuB').onclick=function(){abrir('<h2>Opciones</h2><p>Toca un ramo para ver s
  $('l').onclick=function(){abrir('<h2>Prerrequisitos</h2><p>Salen de las flechas de tu malla. Confírmalos en el sistema de la universidad antes de inscribir ramos.</p>'+R.slice().sort(function(a,b){return a.s-b.s}).map(function(b){return fila(b,b.pre.length?'Pide '+lista(b.pre.map(function(x){return x.n})):'Sin prerrequisitos')}).join('')+CZ)}};
 /* cámara. Z = px por punto del PDF */
 var V=$('vista'),H=$('hoja'),W0=738,H0=552,Z=1,mX=0,mY=0,anim=0;
-function area(){var w=V.clientWidth,h=V.clientHeight;if(SEL){var f=$('ficha');if(innerHeight<=480||innerWidth>=700)w-=f.offsetWidth;else h-=Math.max(0,f.offsetHeight-$('pie').offsetHeight)}return{w:w,h:Math.max(120,h)}}
+function area(){var w=V.clientWidth,h=V.clientHeight;if(SEL){var f=$('ficha');if(innerHeight<=480||innerWidth>=700&&innerWidth>innerHeight)w-=f.offsetWidth;else h-=Math.max(0,f.offsetHeight-$('pie').offsetHeight)}return{w:w,h:Math.max(120,h)}}
 function mn(){return Math.min(V.clientWidth/W0,V.clientHeight/H0)}
+function llena(){return innerWidth>=700?Math.max(V.clientWidth/W0,V.clientHeight/H0):Math.max(mn(),V.clientHeight/H0)}
 function lim(z){return Math.max(mn(),Math.min(7,z))}
 function tam(z){Z=z;var w=W0*z,h=H0*z,a=area();mX=Math.max(0,(a.w-w)/2);mY=Math.max(0,(a.h-h)/2);H.style.width=w+'px';H.style.height=h+'px';H.style.position='absolute';H.style.left=mX+'px';H.style.top=mY+'px';$('esp').style.cssText='position:absolute;left:0;top:0;width:'+(mX+w+V.clientWidth-a.w)+'px;height:'+(mY+h+V.clientHeight-a.h)+'px;pointer-events:none'}
 function fijo(){if(anim){clearTimeout(anim);anim=0;H.style.transition='';H.style.transform=''}}
@@ -3759,7 +3761,7 @@ function encuadre(bs,b){var x0=1e9,y0=1e9,x1=0,y1=0;bs.forEach(function(q){x0=Ma
  if(z<.8){z=.8;var hx=a.w/z/2-12,hy=a.h/z/2-12;cx=Math.min(b.r[0]+hx,Math.max(b.r[2]-hx,cx));cy=Math.min(b.r[1]+hy,Math.max(b.r[3]-hy,cy))}volar(z,cx,cy)}
 function irSem(s){if(innerWidth>=700&&Z<=mn()*1.01){var q=R.filter(function(b){return b.s==s})[0].r;return volar(1.7,(q[0]+q[2])/2,306)}var bs=R.filter(function(b){return b.s==s}),r=bs[0].r;volar(Math.max(V.clientHeight/H0,mn()),(r[0]+r[2])/2,306)}
 function centro(f){var a=area();zoomEn(Z*f,a.w/2,a.h/2)}
-$('mas').onclick=function(){centro(1.4)};$('menos').onclick=function(){centro(1/1.4)};$('todo').onclick=function(){volar(mn(),397,306)};
+$('mas').onclick=function(){centro(1.4)};$('menos').onclick=function(){centro(1/1.4)};$('todo').onclick=function(){if(Z>mn()*1.02||SEL)volar(mn(),397,306);else volar(llena(),28,30)};
 var P=null;function dos(e){var a=e.touches[0],b=e.touches[1],r=V.getBoundingClientRect();return{x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}}
 V.addEventListener('touchstart',function(e){if(e.touches.length==2){fijo();V0.forEach(function(f){f()});P=dos(e);P.ox=V.scrollLeft+P.x-mX;P.oy=V.scrollTop+P.y-mY;e.preventDefault()}},{passive:false});
 V.addEventListener('touchmove',function(e){if(P&&e.touches.length>=2){e.preventDefault();var n=dos(e),k=lim(Z*n.d/P.d)/Z;P.k=k;P.n=n;H.style.transform='translate('+(n.x-P.x+P.ox*(1-k))+'px,'+(n.y-P.y+P.oy*(1-k))+'px) scale('+k+')'}},{passive:false});
@@ -3767,7 +3769,7 @@ V.addEventListener('scroll',function(){V0.forEach(function(f){f()})},{passive:tr
 function fin(e){if(P&&e.touches.length<2){var q=P;P=null;H.style.transform='';if(q.k)zoomEn(Z*q.k,q.x,q.y,q.n.x,q.n.y)}}
 V.addEventListener('touchend',fin);V.addEventListener('touchcancel',fin);
 var aw=0;function medir(){var d=document.documentElement.style;d.setProperty('--ht',document.querySelector('header').offsetHeight+'px');d.setProperty('--pb',$('pie').offsetHeight+'px')}
-function inicio(){medir();tam(innerWidth>=700?mn():Math.max(mn(),V.clientHeight/H0));aw=V.clientWidth}
+function inicio(){medir();tam(llena());aw=V.clientWidth}
 document.addEventListener('gesturestart',function(e){e.preventDefault()});
 window.addEventListener('resize',function(){medir();if(V.clientWidth!=aw){if(SEL){aw=V.clientWidth;encuadre([SEL].concat(SEL.pre,SEL.ab),SEL)}else inicio()}else tam(lim(Z))});
 pintar();inicio();
