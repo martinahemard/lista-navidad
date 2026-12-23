@@ -20,7 +20,7 @@ header .ic{width:48px;height:48px;color:#fff;display:grid;place-items:center;pos
 #vista{flex:1;overflow:auto;touch-action:pan-x pan-y;position:relative;background:#fff}
 #hoja{transform-origin:0 0;position:relative}
 #hoja>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-#pulso{pointer-events:none;animation:lat 2s ease-in-out infinite;will-change:opacity}
+#pulso{pointer-events:none;will-change:opacity}
 #pulso rect{fill:none;stroke:var(--oro);stroke-width:2.6}
 @keyframes lat{0%,100%{opacity:.25}50%{opacity:1}}
 .caja{fill:transparent;cursor:pointer;outline:none}.caja:active{fill:rgba(0,0,60,.12)}
@@ -82,7 +82,7 @@ header .ic{width:48px;height:48px;color:#fff;display:grid;place-items:center;pos
 #ficha{left:auto;top:0;bottom:0;width:330px;max-height:none;border-radius:20px 0 0 20px;transform:translateX(110%)}}
 @media (min-width:700px) and (min-height:481px){header{display:flex;align-items:center;padding:2px 6px 2px 14px}.f1{display:contents}#info{order:1;flex:none}#num{font-size:17px}#sub{margin:0}#sems{order:2;flex:1;margin:0 6px 0 18px}#logB,#menuB{order:3;height:46px}#pie{padding:3px 10px}#puedo,#pie .z{height:44px}#fondo{align-items:center}#panel{border-radius:20px}#puedo{flex:none;padding:0 28px;margin-right:auto}}
 @media (min-width:700px) and (min-height:481px) and (orientation:landscape){#ficha{left:auto;top:var(--ht);bottom:var(--pb);width:360px;max-height:none;border-radius:0;box-shadow:-4px 0 18px rgba(0,0,50,.14);transform:translateX(110%)}}
-@media (prefers-reduced-motion:reduce){#pulso,.rd,.onda,.raya.nueva{animation:none}#pulso{opacity:.9}.onda{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rd,.onda,.raya.nueva{animation:none}.onda{opacity:0}}
 </style></head><body>
 <header><div class="f1"><div id="info"><div id="num"></div><div id="sub"></div></div>
 <button class="ic" id="logB" aria-label="Logros"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v1a4 4 0 0 0 4 4M17 5h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6v3H9z"/></svg></button>
@@ -3774,5 +3774,6 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});
 window.addEventListener('resize',function(){medir();if(V.clientWidth!=aw){if(SEL){aw=V.clientWidth;encuadre([SEL].concat(SEL.pre,SEL.ab),SEL)}else inicio()}else tam(lim(Z))});
 pintar();inicio();
 if(!E.v2){E.v2=1;guardar();setTimeout(function(){aviso('Toca un ramo para ver su camino. Mantenlo apretado para marcarlo.','Ok')},700)}
+setInterval(function(){if(!document.hidden)$('pulso').style.opacity=(.6-.4*Math.cos(Date.now()/2000*2*Math.PI)).toFixed(3)},50);
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('/malla/sw.js').catch(function(){});
 </script></body></html>
